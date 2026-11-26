@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075B66">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="description" content="Nuviar helps healthcare teams organise remote patient monitoring and coordinate follow-up in one considered workspace.">
+  <title>Nuviar — Remote care, thoughtfully coordinated</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --color-primary: #087F8C;
+      --color-primary-deep: #075B66;
+      --color-primary-hover: #066D78;
+      --color-bg: #FAFCFD;
+      --color-surface: #FFFFFF;
+      --color-bg-subtle: #F0F7F8;
+      --color-text: #172B35;
+      --color-text-secondary: #526873;
+      --color-border: #DCE7EA;
+      --color-success: #176B4D;
+      --color-error: #A33030;
+      --color-focus: #A54B08;
+      --font-sans: "DM Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --shadow-soft: 0 18px 50px rgba(23, 43, 53, .08);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 250ms;
+      --dur: 600ms;
+      --stagger: 100ms;
+      --content-width: 1160px;
+      --space-section: clamp(76px, 10vw, 132px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+    .skip-link { position: absolute; top: 12px; left: 12px; z-index: 10; padding: 12px 16px; background: var(--color-surface); border-radius: 8px; transform: translateY(-160%); }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(calc(100% - 48px), var(--content-width)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--color-primary-deep); font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
+    h1 { max-width: 670px; margin-bottom: 24px; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.06; }
+    h2 { margin-bottom: 18px; font-size: clamp(2rem, 4.1vw, 3.35rem); }
+    h3 { font-size: 1.25rem; letter-spacing: -.025em; }
+    .lede { max-width: 590px; color: var(--color-text-secondary); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.7; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 13px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: .92rem; font-weight: 600; transition: background .2s ease, transform .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; background: var(--color-primary-deep); }
+    .button-primary:hover { background: var(--color-primary-hover); }
+    .button-secondary { color: var(--color-text); background: rgba(255,255,255,.7); border-color: var(--color-border); }
+    .button-secondary:hover { border-color: var(--color-primary); }
+    .button-arrow { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; color: var(--color-primary-deep); background: white; font-size: 1rem; line-height: 1; }
+    .site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(220,231,234,.75); background: var(--color-bg); }
+    .site-header::after { position: absolute; inset: 0; z-index: -1; content: ""; pointer-events: none; opacity: 0; box-shadow: 0 8px 22px rgba(23,43,53,.12); transition: opacity var(--dur-fast) var(--ease); }
+    .site-header.is-scrolled::after { opacity: 1; }
+    .nav { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 24px; }
+    .site-header .nav { transform-origin: top center; transition: transform var(--dur-fast) var(--ease); }
+    .site-header.is-scrolled .nav { transform: scaleY(.92); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.15rem; font-weight: 700; letter-spacing: -.04em; }
+    .brand-mark { display: block; width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); color: var(--color-text-secondary); font-size: .9rem; }
+    .nav-links a:hover { color: var(--color-primary-deep); }
+    .nav-links a { position: relative; }
+    .nav-links a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 2px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease); }
+    .nav-links a:hover::after, .nav-links a.is-active::after { transform: scaleX(1); }
+    .nav .button { min-height: 44px; }
+    .hero { position: relative; display: flex; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; margin-top: -78px; padding: 78px 0 48px; color: #fff; background: #172B35 url("assets/nuviar_hero_poster.webp") center 45% / cover no-repeat; }
+    .hero-video, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-video { z-index: -2; }
+    .hero::before { z-index: -1; }
+    .hero-video { object-fit: cover; object-position: center 45%; }
+    .hero::before { content: ""; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.2) 50%, rgba(0,0,0,.88) 100%); }
+    .hero-copy { width: min(calc(100% - 48px), var(--content-width)); margin: auto auto 0; text-align: left; }
+    .hero-copy-content { max-width: 560px; text-shadow: 0 2px 16px rgba(0,0,0,.55); }
+    .hero-copy .eyebrow { margin-bottom: 12px; color: #e4f2f2; font-size: 13px; letter-spacing: .08em; }
+    .hero-copy .eyebrow::before { background: #8bd0d4; }
+    .hero-copy h1 { max-width: 560px; margin: 0 0 16px; font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+    .hero-copy .lede { max-width: 480px; margin: 0 0 24px; color: rgba(255,255,255,.9); font-size: clamp(.95rem, 1.2vw, 1.05rem); line-height: 1.6; }
+    .hero-actions { display: flex; align-items: center; gap: 24px; }
+    .hero-actions .button { min-height: 48px; padding: 0 24px; color: #fff; background: var(--color-primary-deep); font-size: .95rem; text-shadow: none; }
+    .hero-actions .button:hover { background: var(--color-primary-hover); }
+    .hero-text-link { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+    .hero-note { margin: 16px 0 0; color: rgba(255,255,255,.75); font-size: 13px; }
+    .note-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; color: var(--color-primary-deep); background: #dcebed; border-radius: 50%; }
+    .status-dot { width: 11px; height: 11px; flex: 0 0 auto; border-radius: 50%; background: var(--color-success); box-shadow: 0 0 0 5px #e1f1e9; }
+    .pulse-icon { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 11px; color: var(--color-primary-deep); background: #e7f2f2; }
+    .trust-strip { padding: 25px 0; border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
+    .trust-inner { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--color-text-secondary); text-align: center; font-size: .92rem; }
+    .trust-inner strong { color: var(--color-text); font-weight: 600; }
+    .section { padding-block: var(--space-section); }
+    .section-heading { max-width: 700px; margin-bottom: 50px; }
+    .section-heading .eyebrow { margin-bottom: 19px; }
+    .section-heading .lede { margin-bottom: 0; }
+    .intro-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(44px, 8vw, 110px); }
+    .intro-copy .eyebrow { margin-bottom: 20px; }
+    .intro-copy h2 { font-size: clamp(1.5rem, 3.1vw, 2.5rem); }
+    .intro-copy .button { min-height: 48px; padding: 0 24px; font-size: .95rem; }
+    .intro-copy p { color: var(--color-text-secondary); }
+    .inline-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 7px; color: var(--color-primary-deep); font-size: .92rem; font-weight: 700; }
+    .workflow-panel { position: relative; min-height: 390px; padding: clamp(24px, 4vw, 42px); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: linear-gradient(140deg, #e5f0f0, #f8fbfb); }
+    .workflow-panel::after { position: absolute; right: -72px; bottom: -134px; width: 300px; height: 300px; content: ""; border: 1px solid #bad4d5; border-radius: 50%; box-shadow: 0 0 0 28px rgba(186,212,213,.24), 0 0 0 56px rgba(186,212,213,.15); animation: workflow-float 8s ease-in-out infinite; }
+    .panel-label { position: relative; z-index: 1; margin-bottom: 20px; color: var(--color-text-secondary); font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .workflow { position: relative; z-index: 1; display: grid; gap: 12px; max-width: 450px; padding-left: 18px; }
+    .workflow::before, .workflow::after { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; border-radius: 2px; content: ""; }
+    .workflow::before { background: rgba(8,127,140,.18); }
+    .workflow::after { background: var(--color-primary); transform: scaleY(var(--workflow-progress, 0)); transform-origin: top; transition: transform .35s ease; }
+    .workflow-step { position: relative; display: flex; width: 100%; align-items: center; gap: 14px; padding: 13px 16px; overflow: hidden; border: 1px solid rgba(220,231,234,.9); border-radius: 15px; appearance: none; background: rgba(255,255,255,.92); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; transition: background-color .35s ease, color .35s ease, transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+    .workflow-step:not(.active):hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(23,43,53,.1); }
+    .workflow-step:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+    .step-num { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; color: var(--color-primary-deep); background: #e7f2f2; border-radius: 11px; font-size: .75rem; font-weight: 700; }
+    .workflow-step strong { display: block; font-size: .86rem; }
+    .workflow-step small { display: block; color: var(--color-text-secondary); font-size: .75rem; }
+    .workflow-step.active { z-index: 1; border-color: var(--color-primary-deep); background: var(--color-primary-deep); color: white; transform: scale(1.02); }
+    .workflow-step.active .step-num { color: var(--color-primary-deep); background: white; transition: background-color .35s ease, color .35s ease; }
+    .workflow-step small { transition: color .35s ease; }
+    .workflow-step.active small { color: #d2e5e7; }
+    .workflow-step.is-complete { border-color: rgba(8,127,140,.16); background: #e7f2f2; color: var(--color-text); }
+    .workflow-step.is-complete .step-num { color: var(--color-primary-deep); background: rgba(8,127,140,.12); font-size: 0; }
+    .workflow-step.is-complete .step-num::after { content: "✓"; font-size: .85rem; }
+    @keyframes workflow-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes workflow-step-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .motion-pending:not(.is-revealed) > * { opacity: 0; transform: translateY(24px); }
+    .motion-pending.is-revealed > * { opacity: 1; transform: translateY(0); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+    .intro-copy.motion-pending > :nth-child(1) { transition-delay: 0ms; }
+    .intro-copy.motion-pending > :nth-child(2) { transition-delay: 100ms; }
+    .intro-copy.motion-pending > :nth-child(3) { transition-delay: 200ms; }
+    .intro-copy.motion-pending > :nth-child(4) { transition-delay: 300ms; }
+    .workflow-panel.motion-pending:not(.is-revealed) { opacity: 0; transform: translateX(32px); }
+    .workflow-panel.motion-pending.is-revealed { opacity: 1; transform: translateX(0); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+    .workflow-panel.motion-pending:not(.is-revealed) .workflow-step { opacity: 0; transform: translateY(12px); }
+    .workflow-panel.motion-pending.is-revealed .workflow-step { animation: workflow-step-enter 450ms ease-out backwards; transition: background-color .35s ease, color .35s ease, box-shadow .35s ease, border-color .35s ease, transform .35s ease; }
+    .workflow-panel.motion-pending.is-revealed .workflow-step:nth-child(1) { animation-delay: 0ms; }
+    .workflow-panel.motion-pending.is-revealed .workflow-step:nth-child(2) { animation-delay: 120ms; }
+    .workflow-panel.motion-pending.is-revealed .workflow-step:nth-child(3) { animation-delay: 240ms; }
+    .workflow-panel.motion-pending.is-revealed .workflow-step:nth-child(4) { animation-delay: 360ms; }
+    .workflow-panel.motion-pending.is-revealed .workflow-step.active { transform: scale(1.02); }
+    .workflow-panel.motion-pending.is-revealed .workflow-step:not(.active):hover { transform: translateY(-2px); }
+    .features { background: var(--color-bg-subtle); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .features .section-heading h2 { font-size: clamp(1.6rem, 3.3vw, 2.7rem); }
+    .features.motion-enabled .section-heading > *, .features.motion-enabled .feature-card { opacity: 0; transform: translateY(24px); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+    .features .section-heading > :nth-child(2) { transition-delay: 100ms; }
+    .features .section-heading > :nth-child(3) { transition-delay: 200ms; }
+    .features .section-heading > *.is-visible, .features .feature-card.is-visible { opacity: 1; transform: translateY(0); }
+    .features .feature-card { position: relative; min-height: 250px; padding: 28px; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); cursor: default; transition: opacity 600ms ease-out, transform 600ms ease-out; }
+    .features.motion-enabled .feature-card:nth-child(2) { transition-delay: 150ms; }
+    .features.motion-enabled .feature-card:nth-child(3) { transition-delay: 300ms; }
+    .features .feature-card::before { position: absolute; z-index: 0; inset: 0; content: ""; pointer-events: none; opacity: 0; background: radial-gradient(240px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(8,127,140,.1), transparent 72%); transition: opacity 250ms ease; }
+    .features .feature-card > * { position: relative; z-index: 1; }
+    .feature-icon { display: grid; width: 46px; height: 46px; margin-bottom: 27px; place-items: center; color: var(--color-primary); background: linear-gradient(145deg, rgba(8,127,140,.16), rgba(255,255,255,.96)); border-radius: 15px; box-shadow: inset 0 0 0 1px rgba(8,127,140,.18); }
+    .feature-icon svg { width: 28px; height: 28px; overflow: visible; }
+    .icon-heartbeat, .icon-check { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .heartbeat-line { stroke-dasharray: 40; stroke-dashoffset: 40; }
+    .check-line { stroke-dasharray: 12; stroke-dashoffset: 12; }
+    .network-connector, .network-node { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .notification-dot { fill: currentColor; stroke: currentColor; stroke-width: 1.75; transform-box: fill-box; transform-origin: center; }
+    .network-node { transform-box: fill-box; transform-origin: center; }
+    .feature-card.icon-animate .heartbeat-line, .feature-card.icon-animate .check-line { animation: feature-draw 900ms ease-out forwards; }
+    .feature-card.icon-animate .network-center { animation: feature-node-pulse 650ms ease-out 1; }
+    .feature-card.icon-animate .network-node-left { animation: feature-node-pulse 650ms ease-out 180ms 1; }
+    .feature-card.icon-animate .network-node-right { animation: feature-node-pulse 650ms ease-out 360ms 1; }
+    .feature-card.icon-animate .notification-dot { animation: feature-dot-pulse 500ms ease-out 1; }
+    @keyframes feature-draw { to { stroke-dashoffset: 0; } }
+    @keyframes feature-node-pulse { 0% { opacity: .6; transform: scale(1); } 55% { opacity: 1; transform: scale(1.35); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes feature-dot-pulse { 0% { opacity: .6; transform: scale(.7); } 55% { opacity: 1; transform: scale(1.35); } 100% { opacity: 1; transform: scale(1); } }
+    @media (hover: hover) and (pointer: fine) {
+      .features .feature-card:hover { transform: translateY(-6px); border-color: rgba(8,127,140,.3); box-shadow: 0 16px 36px rgba(8,127,140,.12); transition-delay: 0ms; }
+      .features .feature-card:hover::before { opacity: 1; }
+    }
+    .features.motion-enabled .feature-card:nth-child(2).is-visible { transition-delay: 150ms; }
+    .features.motion-enabled .feature-card:nth-child(3).is-visible { transition-delay: 300ms; }
+    .feature-card h3 { margin-bottom: 11px; }
+    .feature-card p { margin: 0; color: var(--color-text-secondary); font-size: .92rem; }
+    #for-teams.section { display: flex; height: 400vh; height: 400svh; flex-direction: column; padding-top: var(--space-section); padding-bottom: 140px; }
+    #for-teams > .container { flex: 0 0 auto; }
+    .roles-stage { position: relative; flex: 1 1 auto; min-height: 0; }
+    .roles-sticky { position: sticky; top: 102px; width: min(calc(100% - 48px), 1200px); height: min(560px, calc(100svh - 126px)); margin-inline: auto; }
+    .roles-showcase { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 32px; background: var(--color-primary-deep); box-shadow: 0 24px 60px rgba(8,127,140,.16); }
+    .role-slide { position: absolute; inset: 0; display: grid; grid-template-columns: 55% 45%; overflow: hidden; border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity 500ms ease-out; }
+    .role-slide.is-active { opacity: 1; pointer-events: auto; }
+    .role-media { position: relative; min-width: 0; height: 100%; overflow: hidden; background: linear-gradient(135deg, #075B66, #087F8C); }
+    .role-media::after { position: absolute; z-index: 1; inset: 0; content: ""; pointer-events: none; background: linear-gradient(90deg, transparent 0%, transparent 65%, rgba(7,91,102,.68) 84%, #075B66 100%); }
+    .role-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+    .role-media.video-failed { background: linear-gradient(135deg, #075B66, #087F8C); }
+    .role-media.video-failed video { opacity: 0; }
+    .role-copy-panel { position: relative; z-index: 2; display: flex; align-items: center; padding: 48px; color: #fff; background: var(--color-primary-deep); }
+    .role-copy { width: 100%; max-width: 360px; opacity: 0; transform: translateY(16px); transition: opacity 350ms ease-out, transform 350ms ease-out; }
+    .role-slide.is-active .role-copy { opacity: 1; transform: translateY(0); }
+    .role-copy .role-index { display: block; margin-bottom: 20px; color: #c2e2e4; font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
+    .role-copy h3 { margin-bottom: 13px; color: #fff; font-size: clamp(1.45rem, 2vw, 1.8rem); }
+    .role-copy p { margin: 0; color: rgba(255,255,255,.9); font-size: .95rem; line-height: 1.65; }
+    .role-indicators { position: absolute; z-index: 3; top: 50%; right: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; transform: translateY(-50%); }
+    .role-indicator { display: flex; width: 24px; justify-content: center; padding: 4px 0; border: 0; background: transparent; cursor: pointer; }
+    .role-indicator-bar { display: block; width: 3px; height: 12px; border-radius: 3px; background: rgba(255,255,255,.4); transition: height 250ms ease, background-color 250ms ease; }
+    .role-indicator[aria-current="step"] { color: #fff; }
+    .role-indicator[aria-current="step"] .role-indicator-bar { height: 20px; background: #fff; }
+    .role-slide:nth-child(1) .role-media { background-image: url("assets/role-1-poster.webp"), linear-gradient(135deg, #075B66, #087F8C); }
+    .role-slide:nth-child(2) .role-media { background-image: url("assets/role-2-poster.webp"), linear-gradient(135deg, #075B66, #087F8C); }
+    .role-slide:nth-child(3) .role-media { background-image: url("assets/role-3-poster.webp"), linear-gradient(135deg, #075B66, #087F8C); }
+    .role-slide:nth-child(4) .role-media { background-image: url("assets/role-4-poster.webp"), linear-gradient(135deg, #075B66, #087F8C); }
+    .role-media { background-position: center; background-size: cover; }
+    .role-media.video-failed { background-image: linear-gradient(135deg, #075B66, #087F8C); }
+    .principles { color: white; background: var(--color-primary-deep); }
+    #principles { margin-top: 0; }
+    .principles .section-heading .eyebrow { color: #c2e2e4; }
+    .principles .section-heading .eyebrow::before { background: #85c9ce; }
+    .principles .section-heading p { color: #d2e5e7; }
+    .principle-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .principle { padding-top: 20px; border-top: 1px solid rgba(255,255,255,.28); }
+    .principle[data-reveal] { border-top: 1px solid rgba(255,255,255,.28); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+    .principle strong { display: block; margin-bottom: 9px; font-size: 1.05rem; }
+    .principle p { margin: 0; color: #d2e5e7; font-size: .88rem; }
+    @media (hover: hover) and (pointer: fine) {
+      .principle[data-reveal].is-visible:hover { transform: translateY(-4px); border-color: rgba(8,127,140,.3); box-shadow: 0 14px 32px rgba(8,127,140,.12); transition-delay: 0ms; }
+    }
+    .cta-section { padding-block: calc(var(--space-section) * .7); }
+    .cta-card { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: clamp(34px, 6vw, 66px); border-radius: var(--radius-lg); background: var(--color-bg-subtle); }
+    .cta-card h2 { max-width: 620px; margin-bottom: 14px; }
+    #contact h2 { font-size: clamp(1.7rem, 3.5vw, 2.85rem); }
+    .cta-card p { max-width: 600px; margin: 0; color: var(--color-text-secondary); }
+    .cta-card .button { flex: 0 0 auto; }
+    .cta-reveal { transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .cta-reveal[data-cta-delay="0"] { transition-delay: 0ms; }
+    .cta-reveal[data-cta-delay="100"] { transition-delay: 100ms; }
+    .cta-reveal[data-cta-delay="200"] { transition-delay: 200ms; }
+    html.cta-motion-ready:not(.motion-reduced) #contact:not(.is-visible) .cta-reveal { opacity: 0; transform: translateY(24px); }
+    #contact.is-visible .cta-reveal { opacity: 1; transform: translateY(0); }
+    @media (hover: hover) and (pointer: fine) {
+      #contact .button-primary:hover { transform: translateY(-2px); }
+    }
+    .talk-dialog { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; border: 0; max-width: none; max-height: none; width: 100%; height: 100%; background: transparent; color: var(--color-text); }
+    .talk-dialog:not([open]) { display: none; }
+    .talk-dialog::backdrop { background: rgba(12, 31, 38, .58); }
+    .talk-panel { position: relative; width: min(100%, 540px); max-height: min(92vh, 850px); overflow-y: auto; padding: 34px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: 0 24px 80px rgba(10, 34, 42, .24); animation: talk-in 250ms var(--ease) both; }
+    @keyframes talk-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .talk-close { position: absolute; top: 18px; right: 18px; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; background: white; color: var(--color-text); font: inherit; font-size: 1.4rem; cursor: pointer; }
+    .talk-panel h2 { margin: 0 48px 10px 0; font-size: 2rem; }
+    .talk-intro { margin-bottom: 22px; color: var(--color-text-secondary); font-size: .92rem; }
+    .talk-form { display: grid; gap: 15px; }
+    .talk-field { display: grid; gap: 6px; }
+    .talk-field label, .talk-legend { color: var(--color-text); font-size: .88rem; font-weight: 600; }
+    .talk-field input, .talk-field select, .talk-field textarea { width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: #fff; color: var(--color-text); font: inherit; }
+    .talk-field textarea { min-height: 92px; resize: vertical; }
+    .talk-field input:focus, .talk-field select:focus, .talk-field textarea:focus { border-color: var(--color-primary); outline: 3px solid rgba(8,127,140,.16); }
+    .talk-field [aria-invalid="true"] { border-color: var(--color-error); }
+    .talk-error { min-height: 0; color: var(--color-error); font-size: .78rem; }
+    .talk-error:empty { display: none; }
+    .talk-choice-group { display: grid; gap: 7px; padding: 0; border: 0; }
+    .talk-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .talk-pill { min-height: 42px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: 999px; background: white; color: var(--color-text); font: inherit; cursor: pointer; }
+    .talk-pill[aria-pressed="true"] { border-color: var(--color-primary-deep); background: #e7f2f2; color: var(--color-primary-deep); }
+    .talk-checkbox { display: flex; align-items: flex-start; gap: 10px; color: var(--color-text-secondary); font-size: .84rem; }
+    .talk-checkbox input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--color-primary-deep); }
+    .talk-note, .talk-privacy { margin: 0; color: var(--color-text-secondary); font-size: .76rem; }
+    .talk-send { width: 100%; min-height: 52px; border: 0; cursor: pointer; }
+    .talk-send:disabled { opacity: .72; cursor: wait; }
+    .talk-spinner { display: none; width: 17px; height: 17px; border: 2px solid rgba(255,255,255,.45); border-top-color: white; border-radius: 50%; animation: talk-spin .7s linear infinite; }
+    .talk-send[aria-busy="true"] .talk-spinner { display: inline-block; }
+    @keyframes talk-spin { to { transform: rotate(360deg); } }
+    .talk-status { min-height: 0; margin: 0; color: var(--color-error); font-size: .86rem; }
+    .talk-success { padding: 30px 0 4px; text-align: center; }
+    .talk-success-mark { display: grid; width: 58px; height: 58px; margin: 0 auto 18px; place-items: center; border-radius: 50%; background: #e1f1e9; color: var(--color-success); font-size: 1.8rem; animation: talk-check 450ms var(--ease) both; }
+    @keyframes talk-check { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+    .talk-success p { color: var(--color-text-secondary); }
+    .talk-honeypot { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; }
+    #for-teams, #principles, #contact, footer { scroll-margin-top: 88px; }
+    [data-reveal] { transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); transition-delay: var(--reveal-delay, 0ms); }
+    [data-reveal="card"]:not(.is-visible) { transform: translateY(32px); }
+    html.motion-ready [data-reveal]:not(.is-visible):not(footer) { opacity: 0; transform: translateY(var(--reveal-offset, 24px)); }
+    html.motion-ready [data-reveal="card"]:not(.is-visible) { --reveal-offset: 32px; }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    footer { padding: 72px 0 32px; background: var(--color-bg-subtle); color: var(--color-text); }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr .72fr; gap: clamp(32px, 6vw, 80px); }
+    .footer-column { min-width: 0; }
+    .footer-column .brand { min-height: 44px; }
+    .footer-description { max-width: 390px; margin: 14px 0 20px; color: var(--color-text-secondary); font-size: .9rem; }
+    .footer-heading { margin: 5px 0 14px; color: var(--color-text-secondary); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-nav { display: grid; gap: 0; }
+    .footer-nav a, .footer-modal-link { position: relative; display: flex; min-height: 36px; align-items: center; width: fit-content; padding-block: 6px; border: 0; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; }
+    .footer-nav a::after, .footer-modal-link::after { position: absolute; right: 0; bottom: 4px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease); }
+    .footer-nav a:hover::after, .footer-nav a:focus-visible::after, .footer-modal-link:hover::after, .footer-modal-link:focus-visible::after { transform: scaleX(1); }
+    .footer-modal-link:hover { transform: none; }
+    .footer-divider { height: 1px; margin: 40px auto 0; border: 0; background: var(--color-border); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 20px; color: var(--color-text-secondary); font-size: .82rem; }
+    .footer-bottom p { margin: 0; }
+    .footer-top-link { position: relative; display: inline-flex; min-height: 36px; align-items: center; color: var(--color-text); font-size: 15px; }
+    .footer-top-link::after { position: absolute; right: 0; bottom: 4px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease); }
+    .footer-top-link:hover::after, .footer-top-link:focus-visible::after { transform: scaleX(1); }
+    .footer-column { transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .footer-column[data-footer-delay="0"] { transition-delay: 0ms; }
+    .footer-column[data-footer-delay="100"] { transition-delay: 100ms; }
+    .footer-column[data-footer-delay="200"] { transition-delay: 200ms; }
+    html.footer-motion-ready:not(.footer-motion-reduced) footer:not(.is-visible) .footer-column { opacity: 0; transform: translateY(24px); }
+    .site-header .button-primary, #for-teams .button-primary, #principles .button-primary, #contact .button-primary { transition: transform var(--dur-fast) var(--ease); }
+    .site-header .button-primary:active, #for-teams .button-primary:active, #principles .button-primary:active, #contact .button-primary:active { transform: scale(.98); }
+    .site-header .button-primary .button-arrow, #for-teams .button-primary .button-arrow, #principles .button-primary .button-arrow, #contact .button-primary .button-arrow { transition: transform var(--dur-fast) var(--ease); }
+    .site-header .button-primary:hover .button-arrow, #for-teams .button-primary:hover .button-arrow, #principles .button-primary:hover .button-arrow, #contact .button-primary:hover .button-arrow { transform: translateX(3px); }
+    @media (max-width: 850px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .principle-grid { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(calc(100% - 36px), var(--content-width)); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .nav .button { min-height: 42px; padding-inline: 14px; font-size: .82rem; }
+      .hero { margin-top: -68px; padding: 68px 0 24px; }
+      .hero-copy { width: min(calc(100% - 36px), var(--content-width)); }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+      .hero-actions .button { width: 100%; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .trust-inner { align-items: flex-start; text-align: left; }
+      .section-heading { margin-bottom: 32px; }
+      .workflow-panel { min-height: 375px; }
+      .feature-grid, .roles-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: 0; }
+      .principle-grid { grid-template-columns: 1fr 1fr; }
+      .cta-card { align-items: flex-start; flex-direction: column; }
+      .talk-dialog { align-items: end; padding: 0; }
+      .talk-panel { width: 100%; max-height: 92dvh; padding: 28px 22px calc(24px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; }
+      .footer-top { grid-template-columns: 1fr; gap: 30px; }
+      .footer-heading { margin-top: 0; margin-bottom: 8px; }
+      .footer-nav a, .footer-modal-link, .footer-top-link { min-height: 44px; }
+      .footer-divider { margin-top: 28px; }
+      .footer-bottom { align-items: center; flex-direction: column; gap: 6px; padding-top: 14px; text-align: center; }
+    }
+    @media (min-width: 768px) {
+      #platform.section { height: 300vh; height: 300svh; padding-block: 0; }
+      #platform .intro-grid { position: sticky; top: 78px; height: calc(100vh - 78px); height: calc(100svh - 78px); align-items: center; }
+    }
+    @media (max-width: 767px) {
+      #platform.section { height: auto; }
+      #platform .intro-grid { position: static; height: auto; }
+      #for-teams.section { display: block; height: auto; padding-top: var(--space-section); padding-bottom: 80px; }
+      #for-teams > .container { flex: none; }
+      .roles-stage { min-height: 0; }
+      .roles-sticky { position: static; top: auto; width: min(calc(100% - 36px), 1200px); height: auto; }
+      .roles-showcase { display: grid; height: auto; gap: 24px; overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }
+      .role-slide { position: relative; inset: auto; display: block; overflow: hidden; border-radius: 32px; opacity: 1; pointer-events: auto; background: var(--color-primary-deep); box-shadow: 0 24px 60px rgba(8,127,140,.16); }
+      .role-media { height: auto; aspect-ratio: 16 / 9; }
+      .role-media::after { background: linear-gradient(180deg, transparent 58%, rgba(7,91,102,.35) 82%, #075B66 100%); }
+      .role-copy-panel { display: flex; flex-direction: column; align-items: stretch; padding: 24px 28px 32px; background: var(--color-primary-deep); }
+      .role-indicators { position: static; order: 0; flex-direction: row; justify-content: space-between; gap: 10px; margin-bottom: 24px; transform: none; }
+      .role-indicator { width: 32px; justify-content: center; }
+      .role-indicator-bar { width: 16px; height: 3px; }
+      .role-indicator[aria-current="step"] .role-indicator-bar { width: 30px; height: 3px; }
+      .role-copy { order: 1; }
+      .role-slide .role-copy { opacity: 1; transform: none; }
+    }
+    html:not(.roles-ready) #for-teams.section { display: block; height: auto; padding-block: var(--space-section); }
+    html:not(.roles-ready) #for-teams > .container { flex: none; }
+    html:not(.roles-ready) #for-teams .roles-stage { min-height: 0; }
+    html:not(.roles-ready) #for-teams .roles-sticky { position: static; width: min(calc(100% - 48px), 1200px); height: auto; }
+    html:not(.roles-ready) #for-teams .roles-showcase { display: grid; height: auto; gap: 24px; overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }
+    html:not(.roles-ready) #for-teams .role-slide { position: relative; inset: auto; display: grid; min-height: 340px; opacity: 1; pointer-events: auto; }
+    html:not(.roles-ready) #for-teams .role-copy { opacity: 1; transform: none; }
+    @media (max-width: 767px) {
+      html:not(.roles-ready) #for-teams .roles-sticky { width: min(calc(100% - 36px), 1200px); }
+      html:not(.roles-ready) #for-teams .role-slide { display: block; min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .hero-video { display: none; }
+      .motion-pending:not(.is-revealed) > *, .workflow-panel.motion-pending:not(.is-revealed), .workflow-panel.motion-pending:not(.is-revealed) .workflow-step { opacity: 1; transform: none; }
+      #platform .motion-pending > *, #platform .workflow-panel, #platform .workflow-step { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+      #platform .workflow-panel::after { animation: none; }
+      #platform .workflow::after { display: none; }
+      #platform .workflow-step { border-color: rgba(220,231,234,.9); background: rgba(255,255,255,.92); color: var(--color-text); transform: none !important; }
+      #platform .workflow-step .step-num { color: var(--color-primary-deep); background: #e7f2f2; font-size: .75rem; }
+      #platform .workflow-step .step-num::after { content: none; }
+      #platform .workflow-step small { color: var(--color-text-secondary); }
+      #platform.section { height: auto; padding-block: var(--space-section); }
+      #platform .intro-grid { position: static; height: auto; }
+      .features .section-heading > *, .features .feature-card { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+      .features .heartbeat-line, .features .check-line { stroke-dashoffset: 0; }
+      .features .feature-card::before { transition: none; }
+      .features .feature-card:hover { transform: none; }
+      .features .feature-card.icon-animate * { animation: none !important; }
+      [data-reveal], html.motion-ready [data-reveal]:not(.is-visible):not(footer) { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .footer-column { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .footer-nav a::after, .footer-modal-link::after, .footer-top-link::after, .nav-links a::after { display: none; }
+      #principles .principle[data-reveal]:hover { transform: none !important; box-shadow: none; }
+      #for-teams.section { display: block; height: auto; padding-top: var(--space-section); padding-bottom: 80px; }
+      #for-teams > .container { flex: none; }
+      #for-teams .roles-stage { min-height: 0; }
+      #for-teams .roles-sticky { position: static; top: auto; height: auto; }
+      #for-teams .roles-showcase { display: grid; height: auto; gap: 24px; overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }
+      #for-teams .role-slide { position: relative; inset: auto; display: block; overflow: hidden; border-radius: 32px; opacity: 1; transform: none; pointer-events: auto; transition: none; background: var(--color-primary-deep); box-shadow: 0 24px 60px rgba(8,127,140,.16); }
+      #for-teams .role-media { height: auto; aspect-ratio: 16 / 9; }
+      #for-teams .role-media::after { background: linear-gradient(180deg, transparent 58%, rgba(7,91,102,.35) 82%, #075B66 100%); }
+      #for-teams .role-copy-panel { display: block; padding: 28px 28px 32px; }
+      #for-teams .role-copy { opacity: 1; transform: none; transition: none; }
+      #for-teams .role-media video { display: none; }
+      #for-teams .role-indicators { display: none; }
+      #for-teams .role-slide.is-active .role-copy { opacity: 1; transform: none; }
+      .site-header.is-scrolled .nav { transform: none !important; }
+      .site-header .button-primary:hover, .site-header .button-primary:active, #for-teams .button-primary:hover, #for-teams .button-primary:active, #principles .button-primary:hover, #principles .button-primary:active, #contact .button-primary:hover, #contact .button-primary:active { transform: none !important; }
+      #contact .cta-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .site-header::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Nuviar home">
+        <img class="brand-mark" src="assets/nuviar-logo.png" alt="Nuviar logo" width="34" height="34">
+        Nuviar
+      </a>
+      <div class="nav-links">
+        <a href="#platform">Platform</a><a href="#how-it-works">How it works</a><a href="#for-teams">For teams</a><a href="#principles">Our approach</a>
+      </div>
+      <button class="button button-primary" type="button" data-open-talk>Ask us anything</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/nuviar_hero_poster.webp" aria-hidden="true">
+        <source src="assets/nuviar_hero_section_bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-copy">
+        <div class="hero-copy-content">
+          <span class="eyebrow">Remote patient care</span>
+          <h1 id="hero-title">Patients recover at home. Their care team stays close.</h1>
+          <p class="lede">Nuviar helps nurses and doctors check on patients at home, spot problems early and keep everyone up to date.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-open-talk>Ask us anything</button>
+            <a class="hero-text-link" href="#how-it-works">See how it works</a>
+          </div>
+          <p class="hero-note">Made for hospitals, clinics and care providers.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="trust-inner container"><span class="note-icon" aria-hidden="true">✓</span><span><strong>Built around clear roles and access.</strong> Each organisation manages its own authorised workspace.</span></div></div>
+
+    <section class="section" id="platform" aria-labelledby="platform-title">
+      <div class="intro-grid container">
+        <div class="intro-copy">
+          <span class="eyebrow">How Nuviar helps</span>
+          <h2 id="platform-title">Keep an eye on patients, even when they're at home.</h2>
+          <p>Between appointments, small things get missed. Nuviar gives your team one place to see how patients are doing, spot problems early and decide what to do next.</p>
+          <button class="button button-primary" type="button" data-open-talk>Ask us anything</button>
+        </div>
+        <div class="workflow-panel" id="how-it-works" role="group" aria-label="Nuviar workflow steps">
+          <div class="panel-label">A considered care workflow</div>
+          <div class="workflow" role="group" aria-label="Select a workflow step">
+            <button class="workflow-step active" type="button" aria-pressed="true"><span class="step-num">01</span><span><strong>Set up your organisation</strong><small>Establish your workspace and authorised access</small></span></button>
+            <button class="workflow-step" type="button" aria-pressed="false"><span class="step-num">02</span><span><strong>Invite and assign</strong><small>Bring nurses and patients into the right workflow</small></span></button>
+            <button class="workflow-step" type="button" aria-pressed="false"><span class="step-num">03</span><span><strong>Receive patient check-ins</strong><small>Make submitted information available to authorised staff</small></span></button>
+            <button class="workflow-step" type="button" aria-pressed="false"><span class="step-num">04</span><span><strong>Review and follow up</strong><small>Record actions and oversee monitoring activity</small></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">What Nuviar does</span>
+          <h2 id="features-title">Everything your team needs to care for patients at home.</h2>
+          <p class="lede">Nuviar helps hospitals and clinics follow up with patients after they go home, all in one place.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" class="icon-heartbeat"><rect x="7" y="2.75" width="14" height="22.5" rx="2.5"/><path d="M11.5 5.5h5"/><path class="heartbeat-line" d="M9.5 14h2.2l1.4-3.1 2 6.2 1.6-3.1h1.8"/></svg></span><h3>Patient check-ins</h3><p>Patients share how they're feeling from their phone, and can look back at what they've sent.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path class="network-connector" d="M8 8.5 12 12m8-3.5L16 12"/><circle class="network-node network-node-left" cx="6" cy="6.5" r="2.5"/><circle class="network-node network-node-right" cx="22" cy="6.5" r="2.5"/><circle class="network-node network-center" cx="14" cy="16" r="3.5"/></svg></span><h3>Team coordination</h3><p>Managers add nurses, match each patient to a nurse, and see what's happening across the team.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" class="icon-check"><path d="M10 5.5H8.5A1.5 1.5 0 0 0 7 7v15.5A1.5 1.5 0 0 0 8.5 24h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H18"/><path d="M11 4.5h6a1.5 1.5 0 0 1 1.5 1.5v2h-9v-2A1.5 1.5 0 0 1 11 4.5Z"/><path class="check-line" d="m10 16 2.5 2.5 4.5-5"/><circle class="notification-dot" cx="21.5" cy="8" r="2"/></svg></span><h3>Review and follow-up</h3><p>Nurses see new updates, decide what to do next and keep a record of every follow-up.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="for-teams" aria-labelledby="teams-title">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow" data-reveal="heading" data-delay="0">Made for care teams</span><h2 id="teams-title" data-reveal="heading" data-delay="100">A role for everyone involved in the workflow.</h2><p class="lede" data-reveal="heading" data-delay="200">Access is shaped by the organisation and the responsibilities it assigns.</p></div>
+      </div>
+      <div class="roles-stage">
+        <div class="roles-sticky">
+          <div class="roles-showcase">
+            <article class="role-slide is-active" aria-hidden="false">
+              <div class="role-media"><video muted loop playsinline preload="metadata"><source src="assets/role-1.mp4" type="video/mp4"></video></div>
+              <div class="role-copy-panel"><nav class="role-indicators" aria-label="Choose a care team role"><button class="role-indicator" type="button" data-role-to="0" aria-label="Organisation admin" aria-current="step"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="1" aria-label="Nurse"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="2" aria-label="Patient"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="3" aria-label="Nuviar team"><span class="role-indicator-bar"></span></button></nav><div class="role-copy"><span class="role-index">01 / Organisation admin</span><h3>Set up your team.</h3><p>Add your nurses, invite your patients, and see how everyone is getting on.</p></div></div>
+            </article>
+            <article class="role-slide" aria-hidden="true">
+              <div class="role-media"><video muted loop playsinline preload="metadata"><source src="assets/role-2.mp4" type="video/mp4"></video></div>
+              <div class="role-copy-panel"><nav class="role-indicators" aria-label="Choose a care team role"><button class="role-indicator" type="button" data-role-to="0" aria-label="Organisation admin"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="1" aria-label="Nurse"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="2" aria-label="Patient"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="3" aria-label="Nuviar team"><span class="role-indicator-bar"></span></button></nav><div class="role-copy"><span class="role-index">02 / Nurse</span><h3>Look after your patients.</h3><p>See your patients' updates, decide what to do next and note down every follow-up.</p></div></div>
+            </article>
+            <article class="role-slide" aria-hidden="true">
+              <div class="role-media"><video muted loop playsinline preload="metadata"><source src="assets/role-3.mp4" type="video/mp4"></video></div>
+              <div class="role-copy-panel"><nav class="role-indicators" aria-label="Choose a care team role"><button class="role-indicator" type="button" data-role-to="0" aria-label="Organisation admin"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="1" aria-label="Nurse"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="2" aria-label="Patient"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="3" aria-label="Nuviar team"><span class="role-indicator-bar"></span></button></nav><div class="role-copy"><span class="role-index">03 / Patient</span><h3>Stay connected from home.</h3><p>Get an invite from your clinic, share how you're feeling and look back at what you've sent.</p></div></div>
+            </article>
+            <article class="role-slide" aria-hidden="true">
+              <div class="role-media"><video muted loop playsinline preload="metadata"><source src="assets/role-4.mp4" type="video/mp4"></video></div>
+              <div class="role-copy-panel"><nav class="role-indicators" aria-label="Choose a care team role"><button class="role-indicator" type="button" data-role-to="0" aria-label="Organisation admin"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="1" aria-label="Nurse"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="2" aria-label="Patient"><span class="role-indicator-bar"></span></button><button class="role-indicator" type="button" data-role-to="3" aria-label="Nuviar team"><span class="role-indicator-bar"></span></button></nav><div class="role-copy"><span class="role-index">04 / Nuviar team</span><h3>We look after the platform.</h3><p>We keep Nuviar running and secure, separate from your organisation's own space.</p></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section principles" id="principles" aria-labelledby="principles-title">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow" data-reveal="heading" data-delay="0">Built on trust</span><h2 id="principles-title" data-reveal="heading" data-delay="100">Patient information stays with the right people.</h2><p class="lede" data-reveal="heading" data-delay="200">Nuviar is built so each organisation decides who joins and who can see what.</p></div>
+        <div class="principle-grid">
+          <div class="principle" data-reveal="card" data-delay="0"><strong>Your own private space</strong><p>Each hospital or clinic gets its own space and chooses who can use it.</p></div>
+          <div class="principle" data-reveal="card" data-delay="120"><strong>Join by invitation</strong><p>Nurses and patients can only join when their organisation invites them.</p></div>
+          <div class="principle" data-reveal="card" data-delay="240"><strong>The right access for each person</strong><p>Signing up doesn't give anyone access to patient records. People only see what their role needs.</p></div>
+          <div class="principle" data-reveal="card" data-delay="360"><strong>Software first</strong><p>Nuviar helps your team follow up with patients. We don't supply medical devices.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact" aria-labelledby="contact-title">
+      <div class="cta-card container">
+        <div><span class="eyebrow cta-reveal" data-cta-delay="0">Get in touch</span><h2 id="contact-title" class="cta-reveal" data-cta-delay="0">Could Nuviar help you or your patients?</h2><p class="cta-reveal" data-cta-delay="100">Questions, ideas or just curious? We'd love to hear from you.</p></div>
+        <button class="button button-primary cta-reveal" data-cta-delay="200" type="button" data-open-talk>Ask us anything</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top container">
+      <div class="footer-column" data-footer-delay="0">
+        <a class="brand" href="#top" aria-label="Nuviar home"><img class="brand-mark" src="assets/nuviar-logo.png" alt="Nuviar logo" width="34" height="34"><span>Nuviar</span></a>
+        <p class="footer-description">Helping care teams look after patients at home.</p>
+        <button class="button button-primary" type="button" data-open-talk>Ask us anything</button>
+      </div>
+      <div class="footer-column" data-footer-delay="100">
+        <h2 class="footer-heading">Explore</h2>
+        <nav class="footer-nav" aria-label="Explore">
+          <a href="#platform">Platform</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#for-teams">For teams</a>
+          <a href="#principles">Our approach</a>
+        </nav>
+      </div>
+      <div class="footer-column" data-footer-delay="200">
+        <h2 class="footer-heading">Get in touch</h2>
+        <button class="footer-modal-link" type="button" data-open-talk>Ask us anything</button>
+      </div>
+    </div>
+    <div class="footer-divider container" aria-hidden="true"></div>
+    <div class="footer-bottom container">
+      <p>© 2026 Nuviar. All rights reserved.</p>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <dialog class="talk-dialog" id="talk-dialog" aria-labelledby="talk-title" aria-describedby="talk-description">
+    <div class="talk-panel">
+      <button class="talk-close" type="button" aria-label="Close dialog" data-close-talk>×</button>
+      <div id="talk-form-view">
+        <h2 id="talk-title">Ask us anything</h2>
+        <p class="talk-intro" id="talk-description">Nurse, doctor, patient or caregiver? Say hello, ask a question or join our early community. We'll reply soon.</p>
+        <form class="talk-form" id="talk-form" novalidate>
+          <div class="talk-field"><label for="talk-name">Your name</label><input id="talk-name" name="name" autocomplete="name" required aria-describedby="error-name"><span class="talk-error" id="error-name"></span></div>
+          <div class="talk-field"><label for="talk-email">Email</label><input id="talk-email" name="email" type="email" autocomplete="email" required aria-describedby="error-email"><span class="talk-error" id="error-email"></span></div>
+          <div class="talk-field"><label for="talk-phone">Phone (optional)</label><input id="talk-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="talk-field"><label for="talk-role">I'm a...</label><select id="talk-role" name="role" required aria-describedby="error-role"><option value="">Choose one</option><option>Nurse</option><option>Doctor</option><option>Patient</option><option>Caregiver</option><option>Clinic or hospital manager</option><option>Other</option></select><span class="talk-error" id="error-role"></span></div>
+          <fieldset class="talk-choice-group" aria-describedby="error-help"><legend class="talk-legend">Would a tool like this help you?</legend><div class="talk-pills" role="group" aria-label="Would a tool like this help you?"><button type="button" class="talk-pill" data-help-choice="Yes" aria-pressed="false">Yes</button><button type="button" class="talk-pill" data-help-choice="Maybe" aria-pressed="false">Maybe</button><button type="button" class="talk-pill" data-help-choice="Not sure yet" aria-pressed="false">Not sure yet</button></div><input type="hidden" name="wouldHelp" id="talk-would-help" required><span class="talk-error" id="error-help"></span></fieldset>
+          <div class="talk-field"><label for="talk-message">Anything you'd like to tell or ask us? (optional)</label><textarea id="talk-message" name="message" rows="3"></textarea></div>
+          <label class="talk-checkbox"><input type="checkbox" name="community" value="yes"><span>Keep me updated and invite me to the Nuviar community</span></label>
+          <p class="talk-note">Please don't share personal health details here.</p>
+          <label class="talk-honeypot" aria-hidden="true" tabindex="-1">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="button button-primary talk-send" id="talk-send" type="submit"><span class="talk-send-label">Send my question</span><span class="talk-spinner" aria-hidden="true"></span></button>
+          <p class="talk-privacy">We only use your details to reply to you. We never sell them.</p>
+          <p class="talk-status" id="talk-status" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="talk-success" id="talk-success" hidden aria-live="polite"></div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const FORM_ENDPOINT = "https://REPLACE_ME";
+      const dialog = document.querySelector("#talk-dialog");
+      const form = document.querySelector("#talk-form");
+      const formView = document.querySelector("#talk-form-view");
+      const successView = document.querySelector("#talk-success");
+      const status = document.querySelector("#talk-status");
+      const sendButton = document.querySelector("#talk-send");
+      const fields = ["name", "email", "role"];
+      let previousFocus = null;
+      const errors = {
+        name: "Please add your name.", email: "Please add your email so we can reply.",
+        role: "Please choose the option that best describes you."
+      };
+      function fieldError(name) { return document.querySelector(`#talk-${name}`); }
+      function validate(name) {
+        const field = fieldError(name);
+        const message = name === "email" && field.value.trim() && !field.validity.valid ? "Please enter a valid email address." : field.value.trim() ? "" : errors[name];
+        field.setAttribute("aria-invalid", message ? "true" : "false");
+        document.querySelector(`#error-${name}`).textContent = message;
+        return !message;
+      }
+      function validateHelp() {
+        const input = document.querySelector("#talk-would-help");
+        const message = input.value ? "" : "Please choose one option.";
+        document.querySelector("#error-help").textContent = message;
+        return !message;
+      }
+      document.querySelectorAll("[data-open-talk]").forEach(button => button.addEventListener("click", () => {
+        previousFocus = button;
+        dialog.showModal();
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => document.querySelector("#talk-name").focus());
+      }));
+      function closeDialog() { dialog.close(); document.body.style.overflow = ""; previousFocus?.focus(); }
+      dialog.querySelectorAll("[data-close-talk]").forEach(button => button.addEventListener("click", closeDialog));
+      dialog.addEventListener("click", event => { if (event.target === dialog) closeDialog(); });
+      dialog.addEventListener("close", () => { document.body.style.overflow = ""; previousFocus?.focus(); });
+      dialog.addEventListener("keydown", event => {
+        if (event.key !== "Tab") return;
+        const focusable = Array.from(dialog.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]" )).filter(el => !el.closest("[hidden]") && el.type !== "hidden");
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
+      fields.forEach(name => fieldError(name).addEventListener("blur", () => validate(name)));
+      document.querySelector(".talk-choice-group").addEventListener("focusout", event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) validateHelp();
+      });
+      document.querySelectorAll("[data-help-choice]").forEach(button => button.addEventListener("click", () => {
+        document.querySelectorAll("[data-help-choice]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+        document.querySelector("#talk-would-help").value = button.dataset.helpChoice;
+        document.querySelector("#error-help").textContent = "";
+      }));
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        status.textContent = "";
+        const valid = fields.map(validate).every(Boolean) && validateHelp();
+        if (!valid) { form.querySelector('[aria-invalid="true"]')?.focus(); return; }
+        sendButton.disabled = true;
+        sendButton.setAttribute("aria-busy", "true");
+        const values = Object.fromEntries(new FormData(form).entries());
+        values.community = form.elements.community.checked;
+        try {
+          const response = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+          if (!response.ok) throw new Error("Request failed");
+          const firstName = values.name.trim().split(/\s+/)[0];
+          formView.hidden = true;
+          successView.hidden = false;
+          successView.innerHTML = `<span class="talk-success-mark" aria-hidden="true">✓</span><h2>Thank you, ${firstName.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]))}.</h2><p>We've got your details and will be in touch soon.</p><button class="button button-primary" type="button" data-success-close>Close</button>`;
+          successView.querySelector("[data-success-close]").addEventListener("click", closeDialog);
+          successView.querySelector("[data-success-close]").focus();
+        } catch {
+          status.textContent = "Something went wrong. Please try again.";
+        } finally {
+          sendButton.disabled = false;
+          sendButton.removeAttribute("aria-busy");
+        }
+      });
+      dialog.addEventListener("close", () => {
+        if (!successView.hidden) {
+          successView.hidden = true; successView.replaceChildren(); formView.hidden = false;
+          form.reset(); status.textContent = "";
+          document.querySelectorAll("[data-help-choice]").forEach(option => option.setAttribute("aria-pressed", "false"));
+          fields.forEach(name => { fieldError(name).removeAttribute("aria-invalid"); document.querySelector(`#error-${name}`).textContent = ""; });
+          document.querySelector("#talk-would-help").value = "";
+        }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const section = document.querySelector("#platform");
+      const intro = section?.querySelector(".intro-copy");
+      const grid = section?.querySelector(".intro-grid");
+      const panel = section?.querySelector(".workflow-panel");
+      const steps = panel ? Array.from(panel.querySelectorAll(".workflow-step")) : [];
+      if (!section || !intro || !grid || !panel || !steps.length) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktop = window.matchMedia("(min-width: 768px)");
+      let activeIndex = 0;
+      let revealed = false;
+      let mobileObserver = null;
+      let frameId = 0;
+
+      function setActive(index, progress = 0) {
+        activeIndex = index;
+        panel.style.setProperty("--workflow-progress", String(progress));
+        steps.forEach((step, stepIndex) => {
+          const isActive = stepIndex === index;
+          const isComplete = stepIndex < index;
+          step.classList.toggle("active", isActive);
+          step.classList.toggle("is-complete", isComplete);
+          step.setAttribute("aria-pressed", String(isActive));
+          if (isActive && !reducedMotion.matches) step.setAttribute("aria-current", "step");
+          else step.removeAttribute("aria-current");
+        });
+      }
+
+      function reveal() {
+        if (revealed) return;
+        revealed = true;
+        intro.classList.add("is-revealed");
+        panel.classList.add("is-revealed");
+      }
+
+      function updateDesktopProgress() {
+        frameId = 0;
+        if (!desktop.matches || reducedMotion.matches) return;
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        const stickyTop = parseFloat(window.getComputedStyle(grid).top) || 0;
+        const travel = Math.max(1, section.offsetHeight - grid.offsetHeight);
+        const progress = Math.max(0, Math.min(1, (window.scrollY - (sectionTop - stickyTop)) / travel));
+        const index = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+        setActive(index, progress);
+      }
+
+      function requestDesktopUpdate() {
+        if (!frameId) frameId = window.requestAnimationFrame(updateDesktopProgress);
+      }
+
+      function navigateToStep(index) {
+        if (desktop.matches) {
+          const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+          const stickyTop = parseFloat(window.getComputedStyle(grid).top) || 0;
+          const travel = Math.max(1, section.offsetHeight - grid.offsetHeight);
+          const targetProgress = (index + 0.5) / steps.length;
+          window.scrollTo({ top: sectionTop - stickyTop + targetProgress * travel, behavior: reducedMotion.matches ? "auto" : "smooth" });
+        } else {
+          steps[index].scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
+        }
+      }
+
+      steps.forEach((step, index) => step.addEventListener("click", () => navigateToStep(index)));
+
+      function configureStepMode() {
+        mobileObserver?.disconnect();
+        mobileObserver = null;
+        if (frameId) {
+          window.cancelAnimationFrame(frameId);
+          frameId = 0;
+        }
+        if (reducedMotion.matches) {
+          setActive(-1, 0);
+          steps.forEach(step => {
+            step.classList.remove("active", "is-complete");
+            step.removeAttribute("aria-pressed");
+            step.removeAttribute("aria-current");
+          });
+          return;
+        }
+        if (desktop.matches) {
+          requestDesktopUpdate();
+        } else if ("IntersectionObserver" in window) {
+          mobileObserver = new IntersectionObserver(entries => {
+            const centered = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!centered) return;
+            const index = steps.indexOf(centered.target);
+            if (index >= 0) setActive(index, (index + 1) / steps.length);
+          }, { rootMargin: "-40% 0px -40% 0px", threshold: 0.01 });
+          steps.forEach(step => mobileObserver.observe(step));
+        }
+      }
+
+      if (reducedMotion.matches) {
+        reveal();
+      } else {
+        intro.classList.add("motion-pending");
+        panel.classList.add("motion-pending");
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.25)) {
+              reveal();
+              observer.disconnect();
+            }
+          }, { threshold: 0.25 });
+          observer.observe(grid);
+        } else {
+          reveal();
+        }
+      }
+
+      window.addEventListener("scroll", requestDesktopUpdate, { passive: true });
+      window.addEventListener("resize", configureStepMode, { passive: true });
+      desktop.addEventListener?.("change", configureStepMode);
+      reducedMotion.addEventListener?.("change", configureStepMode);
+      configureStepMode();
+    })();
+  </script>
+  <script>
+    (() => {
+      const section = document.querySelector("#for-teams");
+      const stage = section?.querySelector(".roles-stage");
+      const sticky = section?.querySelector(".roles-sticky");
+      const slides = section ? Array.from(section.querySelectorAll(".role-slide")) : [];
+      const indicators = section ? Array.from(section.querySelectorAll(".role-indicator")) : [];
+      const videos = slides.map(slide => slide.querySelector("video"));
+      if (!section || !stage || !sticky || !slides.length) return;
+      document.documentElement.classList.add("roles-ready");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktop = window.matchMedia("(min-width: 768px)");
+      let activeIndex = 0;
+      let visibleIndex = 0;
+      let frameId = 0;
+      let mobileObserver = null;
+      let desktopInView = false;
+      let transitionToken = 0;
+
+      function pauseVideo(video) {
+        if (video && !video.paused) video.pause();
+      }
+
+      function playVideo(video) {
+        if (!video || reducedMotion.matches) return Promise.resolve();
+        video.muted = true;
+        video.defaultMuted = true;
+        video.volume = 0;
+        video.controls = false;
+        return Promise.resolve(video.play());
+      }
+
+      function silenceVideo(video) {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.volume = 0;
+        video.controls = false;
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("loop", "");
+        video.setAttribute("preload", "metadata");
+        video.removeAttribute("controls");
+      }
+
+      function waitForVideoFrame(video) {
+        return new Promise(resolve => {
+          const afterFrame = () => window.requestAnimationFrame(() => resolve());
+          if (video.readyState >= 2 && typeof video.requestVideoFrameCallback === "function") {
+            video.requestVideoFrameCallback(() => resolve());
+          } else if (video.readyState >= 2) {
+            afterFrame();
+          } else {
+            video.addEventListener("loadeddata", afterFrame, { once: true });
+            video.addEventListener("error", resolve, { once: true });
+          }
+        });
+      }
+
+      videos.forEach(video => {
+        silenceVideo(video);
+        const media = video.closest(".role-media");
+        video.addEventListener("error", () => {
+          media.classList.add("video-failed");
+          pauseVideo(video);
+        });
+        video.addEventListener("loadeddata", () => media.classList.remove("video-failed"));
+      });
+
+      function showRole(index) {
+        visibleIndex = index;
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === index;
+          slide.classList.toggle("is-active", isActive);
+          slide.setAttribute("aria-hidden", String(desktop.matches && !reducedMotion.matches && !isActive));
+        });
+        indicators.forEach((indicator, indicatorIndex) => {
+          if (!reducedMotion.matches && indicatorIndex === index) indicator.setAttribute("aria-current", "step");
+          else indicator.removeAttribute("aria-current");
+        });
+      }
+
+      async function activateRole(index) {
+        activeIndex = index;
+        const token = ++transitionToken;
+        videos.forEach(pauseVideo);
+        if (reducedMotion.matches || !desktop.matches || !desktopInView) {
+          showRole(index);
+          return;
+        }
+
+        const incoming = videos[index];
+        const media = incoming.closest(".role-media");
+        if (incoming.error || media.classList.contains("video-failed")) {
+          media.classList.add("video-failed");
+          showRole(index);
+          return;
+        }
+
+        try {
+          incoming.muted = true;
+          incoming.defaultMuted = true;
+          incoming.volume = 0;
+          incoming.controls = false;
+          incoming.currentTime = 0;
+          await playVideo(incoming);
+          await waitForVideoFrame(incoming);
+        } catch {
+          media.classList.add("video-failed");
+          pauseVideo(incoming);
+        }
+
+        if (token !== transitionToken) {
+          pauseVideo(incoming);
+          return;
+        }
+        if (desktopInView) showRole(index);
+        else pauseVideo(incoming);
+      }
+
+      function timelineMetrics() {
+        const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+        const stickyTop = parseFloat(window.getComputedStyle(sticky).top) || 0;
+        return { start: stageTop - stickyTop, travel: Math.max(1, stage.offsetHeight - sticky.offsetHeight) };
+      }
+
+      function syncDesktopVisibility(index) {
+        const bounds = sticky.getBoundingClientRect();
+        const inView = bounds.bottom > 0 && bounds.top < window.innerHeight;
+        if (!inView) {
+          if (desktopInView) {
+            desktopInView = false;
+            transitionToken += 1;
+            videos.forEach(pauseVideo);
+          }
+          return;
+        }
+        if (!desktopInView) {
+          desktopInView = true;
+          activateRole(index);
+        }
+      }
+
+      function updateDesktopProgress() {
+        frameId = 0;
+        if (!desktop.matches || reducedMotion.matches) return;
+        const { start, travel } = timelineMetrics();
+        const progress = Math.max(0, Math.min(1, (window.scrollY - start) / travel));
+        const nextIndex = Math.min(slides.length - 1, Math.floor(progress * slides.length));
+        syncDesktopVisibility(nextIndex);
+        if (nextIndex !== activeIndex) activateRole(nextIndex);
+      }
+
+      function requestDesktopUpdate() {
+        if (!frameId) frameId = window.requestAnimationFrame(updateDesktopProgress);
+      }
+
+      function navigateToRole(index) {
+        if (reducedMotion.matches) return;
+        if (!desktop.matches) {
+          slides[index].scrollIntoView({ block: "center", behavior: "smooth" });
+          return;
+        }
+        const { start, travel } = timelineMetrics();
+        window.scrollTo({ top: start + ((index + 0.5) / slides.length) * travel, behavior: "smooth" });
+      }
+
+      indicators.forEach(indicator => indicator.addEventListener("click", () => navigateToRole(Number(indicator.dataset.roleTo))));
+
+      function configureRoles() {
+        mobileObserver?.disconnect();
+        mobileObserver = null;
+        transitionToken += 1;
+        desktopInView = false;
+        if (frameId) {
+          window.cancelAnimationFrame(frameId);
+          frameId = 0;
+        }
+
+        if (reducedMotion.matches) {
+          activeIndex = 0;
+          showRole(0);
+          slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+          videos.forEach(pauseVideo);
+          return;
+        }
+
+        if (desktop.matches) {
+          showRole(activeIndex);
+          requestDesktopUpdate();
+          return;
+        }
+
+        showRole(activeIndex);
+        slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+        videos.forEach(pauseVideo);
+        if ("IntersectionObserver" in window) {
+          mobileObserver = new IntersectionObserver(entries => {
+            const visibleSlides = slides.map((slide, index) => {
+              const rect = slide.getBoundingClientRect();
+              const visibleHeight = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+              return { index, ratio: rect.height ? visibleHeight / rect.height : 0 };
+            }).filter(item => item.ratio >= 0.25).sort((a, b) => b.ratio - a.ratio);
+            const centered = visibleSlides[0];
+            if (centered && centered.index !== activeIndex) {
+              activeIndex = centered.index;
+              showRole(centered.index);
+            }
+            videos.forEach((video, index) => {
+              if (centered && centered.index === index) {
+                if (video.paused) {
+                  try { video.currentTime = 0; } catch {}
+                  playVideo(video).catch(() => {});
+                }
+              } else pauseVideo(video);
+            });
+          }, { threshold: 0.25 });
+          slides.forEach(slide => mobileObserver.observe(slide));
+        }
+      }
+
+      slides.forEach(slide => slide.setAttribute("aria-hidden", "true"));
+      showRole(0);
+      window.addEventListener("scroll", requestDesktopUpdate, { passive: true });
+      window.addEventListener("resize", configureRoles, { passive: true });
+      desktop.addEventListener?.("change", configureRoles);
+      reducedMotion.addEventListener?.("change", configureRoles);
+      configureRoles();
+    })();
+  </script>
+  <script>
+    (() => {
+      const featureSection = document.querySelector(".features");
+      if (!featureSection) return;
+
+      const cards = Array.from(featureSection.querySelectorAll(".feature-card"));
+      const revealTargets = [
+        ...featureSection.querySelectorAll(".section-heading > *"),
+        ...cards
+      ];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const hoverAvailable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      function replayIcon(card) {
+        card.classList.remove("icon-animate");
+        void card.offsetWidth;
+        card.classList.add("icon-animate");
+      }
+
+      if (reducedMotion) {
+        revealTargets.forEach(target => target.classList.add("is-visible"));
+      } else {
+        featureSection.classList.add("motion-enabled");
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+              const target = entry.target;
+              target.classList.add("is-visible");
+              if (target.matches(".feature-card")) target.classList.add("icon-animate");
+              observer.unobserve(target);
+            });
+          }, { threshold: 0.25 });
+          revealTargets.forEach(target => observer.observe(target));
+        } else {
+          revealTargets.forEach(target => {
+            target.classList.add("is-visible");
+            if (target.matches(".feature-card")) target.classList.add("icon-animate");
+          });
+        }
+      }
+
+      if (!reducedMotion && hoverAvailable) {
+        cards.forEach(card => {
+          card.addEventListener("pointerenter", () => replayIcon(card));
+          card.addEventListener("pointermove", event => {
+            const bounds = card.getBoundingClientRect();
+            card.style.setProperty("--glow-x", `${event.clientX - bounds.left}px`);
+            card.style.setProperty("--glow-y", `${event.clientY - bounds.top}px`);
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.removeProperty("--glow-x");
+            card.style.removeProperty("--glow-y");
+          });
+        });
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+      const navTargets = new Map();
+      navLinks.forEach(link => {
+        const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (target) navTargets.set(target, link);
+      });
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      revealItems.forEach(item => {
+        const delay = Number(item.dataset.delay);
+        item.style.setProperty("--reveal-delay", `${Number.isFinite(delay) ? delay : 0}ms`);
+      });
+      document.documentElement.classList.add("motion-ready");
+
+      const visibleNavTargets = new Map();
+      function updateActiveNav() {
+        const current = Array.from(visibleNavTargets.entries())
+          .sort((a, b) => b[1] - a[1])[0]?.[0];
+        navLinks.forEach(link => {
+          const isCurrent = current && navTargets.get(current) === link;
+          link.classList.toggle("is-active", Boolean(isCurrent));
+          if (isCurrent) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+
+      const header = document.querySelector(".site-header");
+      function updateHeaderOnScroll() {
+        header?.classList.toggle("is-scrolled", window.scrollY > 40);
+      }
+      updateHeaderOnScroll();
+      window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+
+      if (reducedMotion) revealItems.forEach(item => item.classList.add("is-visible"));
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const target = entry.target;
+            if (navTargets.has(target)) {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+                visibleNavTargets.set(target, entry.intersectionRatio);
+              } else {
+                visibleNavTargets.delete(target);
+              }
+            }
+            if (!reducedMotion && target.matches("[data-reveal]") && entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+              target.classList.add("is-visible");
+              observer.unobserve(target);
+            }
+          });
+          updateActiveNav();
+        }, { threshold: 0.2 });
+
+        if (!reducedMotion) revealItems.forEach(item => observer.observe(item));
+        navTargets.forEach((link, target) => observer.observe(target));
+      } else if (!reducedMotion) {
+        revealItems.forEach(item => item.classList.add("is-visible"));
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const cta = document.querySelector("#contact");
+      if (!cta) return;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) {
+        document.documentElement.classList.add("motion-reduced");
+        cta.classList.add("is-visible");
+        return;
+      }
+      document.documentElement.classList.add("cta-motion-ready");
+      if (!("IntersectionObserver" in window)) {
+        cta.classList.add("is-visible");
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.25)) return;
+        cta.classList.add("is-visible");
+        observer.disconnect();
+      }, { threshold: 0.25 });
+      observer.observe(cta);
+    })();
+  </script>
+  <script>
+    (() => {
+      const footer = document.querySelector("footer");
+      if (!footer) return;
+      const root = document.documentElement;
+      root.classList.add("footer-motion-ready");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("footer-motion-reduced");
+        footer.classList.add("is-visible");
+        return;
+      }
+      if (!("IntersectionObserver" in window)) {
+        footer.classList.add("is-visible");
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.2)) return;
+        footer.classList.add("is-visible");
+        observer.disconnect();
+      }, { threshold: 0.2 });
+      observer.observe(footer);
+    })();
+  </script>
+</body>
+</html>
