@@ -575,7 +575,7 @@
           <div class="talk-field"><label for="talk-message">Anything you'd like to tell or ask us? (optional)</label><textarea id="talk-message" name="message" rows="3"></textarea></div>
           <label class="talk-checkbox"><input type="checkbox" name="community" value="yes"><span>Keep me updated and invite me to the Nuviar community</span></label>
           <p class="talk-note">Please don't share personal health details here.</p>
-          <label class="talk-honeypot" aria-hidden="true" tabindex="-1">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="talk-honeypot" aria-hidden="true" tabindex="-1">Leave this field empty<input name="company" tabindex="-1" autocomplete="off"></label>
           <button class="button button-primary talk-send" id="talk-send" type="submit"><span class="talk-send-label">Send my question</span><span class="talk-spinner" aria-hidden="true"></span></button>
           <p class="talk-privacy">We only use your details to reply to you. We never sell them.</p>
           <p class="talk-status" id="talk-status" role="alert" aria-live="polite"></p>
@@ -586,7 +586,7 @@
   </dialog>
   <script>
     (() => {
-      const FORM_ENDPOINT = "https://REPLACE_ME";
+      const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxKzVLPz2JjdwZRWNgTN9IIC0uM6tiDl3nm0teo_7ZL0thwy5rAI_cxsaJJF5dqwG_m3g/exec";
       const dialog = document.querySelector("#talk-dialog");
       const form = document.querySelector("#talk-form");
       const formView = document.querySelector("#talk-form-view");
@@ -595,6 +595,7 @@
       const sendButton = document.querySelector("#talk-send");
       const fields = ["name", "email", "role"];
       let previousFocus = null;
+      let isSubmitting = false;
       const errors = {
         name: "Please add your name.", email: "Please add your email so we can reply.",
         role: "Please choose the option that best describes you."
@@ -642,25 +643,43 @@
       }));
       form.addEventListener("submit", async event => {
         event.preventDefault();
+        if (isSubmitting) return;
         status.textContent = "";
         const valid = fields.map(validate).every(Boolean) && validateHelp();
         if (!valid) { form.querySelector('[aria-invalid="true"]')?.focus(); return; }
+        isSubmitting = true;
         sendButton.disabled = true;
         sendButton.setAttribute("aria-busy", "true");
-        const values = Object.fromEntries(new FormData(form).entries());
-        values.community = form.elements.community.checked;
+        const formData = new FormData(form);
+        const values = {
+          name: formData.get("name").trim(),
+          email: formData.get("email").trim(),
+          phone: formData.get("phone").trim(),
+          role: formData.get("role"),
+          helpful: formData.get("wouldHelp"),
+          message: formData.get("message").trim(),
+          community: form.elements.community.checked,
+          source: window.location.href,
+          company: formData.get("company")
+        };
         try {
-          const response = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
-          if (!response.ok) throw new Error("Request failed");
+          const response = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(values) });
+          const result = await response.json();
+          if (!response.ok || result.ok !== true) throw new Error("Request failed");
           const firstName = values.name.trim().split(/\s+/)[0];
+          form.reset();
+          document.querySelectorAll("[data-help-choice]").forEach(option => option.setAttribute("aria-pressed", "false"));
+          fields.forEach(name => { fieldError(name).removeAttribute("aria-invalid"); document.querySelector(`#error-${name}`).textContent = ""; });
+          document.querySelector("#talk-would-help").value = "";
           formView.hidden = true;
           successView.hidden = false;
-          successView.innerHTML = `<span class="talk-success-mark" aria-hidden="true">✓</span><h2>Thank you, ${firstName.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]))}.</h2><p>We've got your details and will be in touch soon.</p><button class="button button-primary" type="button" data-success-close>Close</button>`;
+          successView.innerHTML = `<span class="talk-success-mark" aria-hidden="true">✓</span><h2>Thank you, ${firstName.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]))}.</h2><p>We've got your details and will be in touch soon. Check your email for a quick confirmation.</p><button class="button button-primary" type="button" data-success-close>Close</button>`;
           successView.querySelector("[data-success-close]").addEventListener("click", closeDialog);
           successView.querySelector("[data-success-close]").focus();
         } catch {
           status.textContent = "Something went wrong. Please try again.";
         } finally {
+          isSubmitting = false;
           sendButton.disabled = false;
           sendButton.removeAttribute("aria-busy");
         }
